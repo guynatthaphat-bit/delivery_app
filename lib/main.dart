@@ -80,7 +80,7 @@ class WelcomeScreen extends StatelessWidget {
                     MaterialPageRoute(builder: (context) => const LoginScreen()),
                   );
                 },
-                child: const Text('เข้าสู่หน้าหลัก', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                child: const Text('เข้าสู่ระบบ', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               ).animate().fadeIn(delay: 600.ms).scale(),
             ],
           ),
@@ -129,8 +129,22 @@ class LoginScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
-              onPressed: () {
+              onPressed: () async {
                 // เพิ่มโค้ดสำหรับการเข้าสู่ระบบที่นี่
+                final email = 'example@example.com'; // ควรรับจาก TextField
+                final password = 'password'; // ควรรับจาก TextField
+
+                try {
+                  await Supabase.instance.client.auth.signInWithPassword(email: email, password: password);
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => const MainNavigationScreen()),
+                  );
+                } catch (e) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('เข้าสู่ระบบไม่สำเร็จ: $e'), backgroundColor: Colors.red),
+                  );
+                }
               },
               child: const Text('เข้าสู่ระบบ', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             ),
@@ -418,12 +432,11 @@ class _HomeScreenState extends State<HomeScreen> {
                               const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
                             ],
                           ),
-                        ),
-                      ),
-                    )
-                    .animate()
-                    .fadeIn(duration: 350.ms, delay: (index * 80).ms)
-                    .slideY(begin: 0.1, end: 0, duration: 350.ms, curve: Curves.easeOutCubic);
+                        )
+                      )
+                      .animate()
+                      .fadeIn(duration: 350.ms, delay: (index * 80).ms)
+                      .slideY(begin: 0.1, end: 0, duration: 350.ms, curve: Curves.easeOutCubic);
                   },
                 );
               },
