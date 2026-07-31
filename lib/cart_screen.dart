@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class CartScreen extends StatefulWidget {
-  const CartScreen({super.key});
+  final double deliveryFee;
+
+  const CartScreen({super.key, required this.deliveryFee});
 
   @override
   State<CartScreen> createState() => _CartScreenState();
