@@ -432,7 +432,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
                             ],
                           ),
-                        ),
+                        )
                       )
                       .animate()
                       .fadeIn(duration: 350.ms, delay: (index * 80).ms)
