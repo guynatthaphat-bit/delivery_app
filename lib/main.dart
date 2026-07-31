@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'cart_screen.dart'; // Import the new CartScreen file
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -169,6 +170,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const OrderHistoryScreen(),
+    const CartScreen(), // Add the new CartScreen to the list
   ];
 
   @override
@@ -192,6 +194,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.receipt_long),
             label: 'ประวัติการสั่งซื้อ',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_cart),
+            label: 'ตะกร้าสินค้า',
           ),
         ],
       ),
@@ -431,8 +437,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
                             ],
-                          ),
-                        )
+                          )
                       )
                       .animate()
                       .fadeIn(duration: 350.ms, delay: (index * 80).ms)
