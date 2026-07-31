@@ -566,13 +566,12 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                         children: [
                           Text('$totalPrice บาท', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.deepPurple)),
                           const SizedBox(height: 4),
-                          const Text('สั่งซื้อสำเร็จ', style: TextStyle(color: Colors.green, fontWeight: FontWeight.w600, fontSize: 12)),
+                          const Text('สั่งซื้อสำเร็จ', style: TextStyle(color: Colors.green, fontWeight: w600, fontSize: 12)),
                         ],
                       ),
                     ],
                   ),
-                ),
-              )
+                )
               .animate()
               .fadeIn(duration: 300.ms, delay: (index * 60).ms)
               .slideX(begin: 0.1, end: 0);
