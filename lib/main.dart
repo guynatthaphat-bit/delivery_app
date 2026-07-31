@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'cart_screen.dart'; // Import the new CartScreen file
+import 'checkout_screen.dart'; // Import the new CheckoutScreen file
+import 'order_tracking_screen.dart'; // Import the new OrderTrackingScreen file
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -566,7 +568,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                         children: [
                           Text('$totalPrice บาท', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.deepPurple)),
                           const SizedBox(height: 4),
-                          const Text('สั่งซื้อสำเร็จ', style: TextStyle(color: Colors.green, fontWeight: w600, fontSize: 12)),
+                          const Text('สั่งซื้อสำเร็จ', style: TextStyle(color: Colors.green, fontWeight: FontWeight.w600, fontSize: 12)),
                         ],
                       ),
                     ],
