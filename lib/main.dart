@@ -77,13 +77,64 @@ class WelcomeScreen extends StatelessWidget {
                 onPressed: () {
                   Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(builder: (context) => const MainNavigationScreen()),
+                    MaterialPageRoute(builder: (context) => const LoginScreen()),
                   );
                 },
                 child: const Text('เข้าสู่หน้าหลัก', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               ).animate().fadeIn(delay: 600.ms).scale(),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+// ================= หน้าที่ 2: หน้า Login (LoginScreen) =================
+class LoginScreen extends StatelessWidget {
+  const LoginScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('เข้าสู่ระบบ'),
+        backgroundColor: Colors.deepPurple,
+        foregroundColor: Colors.white,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TextField(
+              decoration: InputDecoration(
+                labelText: 'อีเมล',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 12),
+            TextField(
+              obscureText: true,
+              decoration: InputDecoration(
+                labelText: 'รหัสผ่าน',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.deepPurple,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+              onPressed: () {
+                // เพิ่มโค้ดสำหรับการเข้าสู่ระบบที่นี่
+              },
+              child: const Text('เข้าสู่ระบบ', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            ),
+          ],
         ),
       ),
     );
@@ -134,7 +185,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   }
 }
 
-// ================= หน้าที่ 2: หน้าหลักร้านค้า (HomeScreen) =================
+// ================= หน้าที่ 3: หน้าหลักร้านค้า (HomeScreen) =================
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -384,7 +435,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-// ================= หน้าที่ 3: หน้าประวัติการสั่งซื้อ (OrderHistoryScreen) =================
+// ================= หน้าที่ 4: หน้าประวัติการสั่งซื้อ (OrderHistoryScreen) =================
 class OrderHistoryScreen extends StatefulWidget {
   const OrderHistoryScreen({super.key});
 
@@ -515,7 +566,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
   }
 }
 
-// ================= หน้าที่ 4: หน้ารายการอาหาร (FoodMenuScreen) =================
+// ================= หน้าที่ 5: หน้ารายการอาหาร (FoodMenuScreen) =================
 class FoodMenuScreen extends StatefulWidget {
   final dynamic restaurantId;
   final String restaurantName;
