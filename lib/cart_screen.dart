@@ -22,12 +22,6 @@ class _CartScreenState extends State<CartScreen> {
     });
   }
 
-  void _clearCart() {
-    setState(() {
-      _cartItems.clear();
-    });
-  }
-
   int get _subtotal => _cartItems.map((item) => item['price'] * item['quantity']).reduce((a, b) => a + b);
 
   @override

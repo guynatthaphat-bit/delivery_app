@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'cart_screen.dart'; // Import the new CartScreen file
-import 'checkout_screen.dart'; // Import the new CheckoutScreen file
-import 'order_tracking_screen.dart'; // Import the new OrderTrackingScreen file
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
