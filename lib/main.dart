@@ -172,7 +172,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const OrderHistoryScreen(),
-    const CartScreen(), // Add the new CartScreen to the list
+    CartScreen(deliveryFee: 10.0), // Add the new CartScreen to the list
   ];
 
   @override
