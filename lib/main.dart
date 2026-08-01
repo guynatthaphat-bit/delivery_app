@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'cart_screen.dart'; // Import the new CartScreen file
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // ใส่ URL และ Anon Key ของ Supabase ของคุณ
+  // Load environment variables or use a configuration file for sensitive information
+  final url = String.fromEnvironment('SUPABASE_URL');
+  final anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+
   await Supabase.initialize(
-    url: 'https://yxqxcpkylzhctjpqtptr.supabase.co',
-    anonKey: 'sb_publishable_7Arg6r4xFLPUh2ACQTCp-w_6Z4oVOlh',
+    url: url,
+    anonKey: anonKey,
   );
 
   runApp(const MyApp());
