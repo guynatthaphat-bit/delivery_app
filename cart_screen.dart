@@ -101,7 +101,8 @@ class _CartScreenState extends State<CartScreen> {
                           ),
                         ],
                       ),
-                    ).animate().fadeIn(duration: 300.ms, delay: (index * 60).ms).slideX(begin: 0.1, end: 0);
+                    ).animate().fadeIn(duration: 300.ms, delay: (index * 60).ms).slideX(begin: 0.1, end: 0),
+                  );
                 },
               ),
             ),
